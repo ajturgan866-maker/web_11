@@ -1,7 +1,7 @@
 {
   "name": "belekova-a-video-interview",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Belekova Aiturgan",
   "description": "1-to-1 WebRTC video interview app",
   "main": "electron/main.cjs",
@@ -25,7 +25,7 @@
     "oxlint": "^1.89.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.5",
-    "electron": "^40.0.0",
+    "electron": "^45.5.0",
     "electron-builder": "^26.0.12"
   },
   "build": {
@@ -58,5 +58,11 @@
       "createStartMenuShortcut": true,
       "shortcutName": "Belekova A Video Interview"
     }
+  },
+  "overrides": {
+    "minimatch": "^11.0.9"
+  },
+  "allowScripts": {
+    "electron@45.5.0": true
   }
 }
