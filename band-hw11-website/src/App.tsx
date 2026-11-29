@@ -396,14 +396,8 @@ function App() {
   return (
     <main className="app">
       <header className="header">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true">V</span>
-          <div>
-            <p>Личный чат</p>
-            <h1>Видеосвязь</h1>
-          </div>
-        </div>
-        <span className={`status ${phase}`}><span className="status-dot" />{statusText}</span>
+        <h1>Видеособеседование 1 на 1</h1>
+        <span className={`status ${phase}`}>{statusText}</span>
       </header>
 
       {mediaWarning && <div className="warning">{mediaWarning}</div>}

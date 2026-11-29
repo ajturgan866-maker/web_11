@@ -1,13 +1,17 @@
 {
-  "name": "webrtc-interview",
+  "name": "belekova-a-video-interview",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "author": "Belekova Aiturgan",
+  "description": "1-to-1 WebRTC video interview app",
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:electron": "npm run build && electron-builder --win nsis --x64"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -20,6 +24,39 @@
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.89.0",
     "typescript": "~7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.3.5",
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.belekova.videointerview",
+    "productName": "Belekova A Video Interview",
+    "artifactName": "${productName}-${version}-Setup.${ext}",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist-electron"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Belekova A Video Interview"
+    }
   }
 }
