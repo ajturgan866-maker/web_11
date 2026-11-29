@@ -1,0 +1,56 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing draft release tag to publish
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: band-hw11-website/package-lock.json
+
+      - run: npm ci
+        working-directory: band-hw11-website
+
+      - run: npm run build:electron
+        working-directory: band-hw11-website
+
+      - name: Upload installer and publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          $package = Get-Content band-hw11-website\package.json | ConvertFrom-Json
+          $installer = Join-Path $env:GITHUB_WORKSPACE "band-hw11-website\dist-electron\Belekova A Video Interview-$($package.version)-Setup.exe"
+          if (-not (Test-Path $installer)) {
+            throw "Installer not found: $installer"
+          }
+
+          $releaseAsset = Join-Path $env:RUNNER_TEMP "Belekova.A.Video.Interview-$($package.version)-Setup.exe"
+          Copy-Item -LiteralPath $installer -Destination $releaseAsset
+          gh release upload $env:RELEASE_TAG $releaseAsset --clobber
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to upload installer for $env:RELEASE_TAG"
+          }
+
+          gh release edit $env:RELEASE_TAG --draft=false
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to publish release $env:RELEASE_TAG"
+          }
